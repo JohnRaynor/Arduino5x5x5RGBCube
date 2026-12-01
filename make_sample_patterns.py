@@ -231,6 +231,10 @@ def fade_all(time_ms=60):
     scene = Scene(time_ms)
     scene.paint(ALL, RED)
     scene.fade_out(ALL, steps=30)
+    scene.paint(ALL, RANDOMGREEN())
+    scene.fade_out(ALL, steps=30)
+    scene.paint(ALL, RANDOMBLUE())
+    scene.fade_out(ALL, steps=30)
     # for frame in scene.frames: cube_live.show(frame)   # step through the finished pattern
     return scene.frames
 
