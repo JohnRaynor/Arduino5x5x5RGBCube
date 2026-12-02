@@ -26,6 +26,7 @@ A region is a set of LEDs. Combine with |  (either)  &  (both)  -  (but not).
     square(z, n)                ring n out from the centre, on layer z
     face("top")                 "top" "bottom" "left" "right" "front" "back"
     ALL OUTER MIDDLE CENTRE EDGES CORNERS     constants: no brackets
+    INNER_CORNERS               the 8 corners of the inner 3x3x3 cube
     select(lambda x, y, z: x == y)            anything else
 
 A Scene holds a working frame. Nothing is saved until you capture it.

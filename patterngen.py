@@ -140,6 +140,7 @@ MIDDLE = shell(1)
 CENTRE = shell(0)
 EDGES = select(lambda x, y, z: _on_faces(x, y, z) >= 2)      # the 12 edges, corners included
 CORNERS = select(lambda x, y, z: _on_faces(x, y, z) == 3)
+INNER_CORNERS = select(lambda x, y, z: x in (1, 3) and y in (1, 3) and z in (1, 3))   # of the 3x3x3 cube
 FACES = {"left": plane("x", 0), "right": plane("x", SIZE - 1),
          "front": plane("y", 0), "back": plane("y", SIZE - 1),
          "bottom": plane("z", 0), "top": plane("z", SIZE - 1)}
@@ -277,6 +278,7 @@ if __name__ == "__main__":
     assert len(OUTER) == 98 and len(MIDDLE) == 26 and len(CENTRE) == 1
     assert OUTER | MIDDLE | CENTRE == ALL and not (OUTER & MIDDLE)
     assert len(EDGES) == 44 and len(CORNERS) == 8
+    assert len(INNER_CORNERS) == 8 and INNER_CORNERS <= cube(1) - CENTRE
     assert all(len(plane(a, n)) == SIZE * SIZE for a in AXES for n in range(SIZE))
     assert all(len(column(x, y)) == SIZE for x in range(SIZE) for y in range(SIZE))
     assert len(line("x", y=2, z=4)) == SIZE and line("x", y=2, z=4) <= face("top")

@@ -208,6 +208,7 @@ Regions are sets of chain indices, so they combine with `|`, `&` and `-`:
 | `square(z, n)` | on layer z, the square ring n out from the centre |
 | `ball(r)` | LEDs within r of the centre |
 | `face("top")` etc., `EDGES`, `CORNERS` | the six faces, the 12 edges, the 8 corners |
+| `INNER_CORNERS` | the 8 corners of the inner 3×3×3 cube |
 | `select(lambda x, y, z: x == y)` | anything else |
 
 `make_sample_patterns.py` has a worked example for each: `column_rain`,
